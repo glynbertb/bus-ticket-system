@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Bus365</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+          font-family: 'Segoe UI', Arial, sans-serif;
+      color: #fff;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+
+    }
+
+    /* Background slideshow */
+    body::before, body::after, .slide1, .slide2 {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-size: cover;
+      background-position: center;
+      animation: fade 16s infinite;
+      animation-fill-mode: both;
+      z-index: -2;
+    }
+    body::before { background-image: url('8.jpg'); animation-delay: 0s; }
+    body::after { background-image: url('10.jpg'); animation-delay: 4s; }
+    .slide1 { background-image: url('11.jpg'); animation-delay: 8s; }
+    .slide2 { background-image: url('12.jpg'); animation-delay: 12s; }
+
+    @keyframes fade {
+      0% {opacity:0;}
+      5% {opacity:1;}
+      25% {opacity:1;}
+      30% {opacity:0;}
+      100% {opacity:0;}
+    }
+
+    /* Overlay */
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    /* Navigation bar */
+    header {
+      background: rgba(10,61,98,0.9);
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; }
+    nav ul { list-style: none; display: flex; gap: 1rem; }
+    nav a { color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+ }
+    nav a:hover { background: #ffd700;       /* gold background on hover */
+  color: #0a3d62;            /* dark blue text */
+  box-shadow: 0 0 10px #ffd700;
+  transform: translateY(-2px);
+ }
+
+    /* Split Content */
+    .content {
+     flex: 1; /* ensures content expands and footer stays at bottom */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  gap: 2rem;
+
+    }
+
+    /* Left text */
+    .about-container {
+      flex: 1;
+      background: rgba(255,255,255,0.1);
+      padding: 2rem;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      opacity: 0;
+      animation: fadeIn 1.2s ease-out forwards;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      letter-spacing: 1px;
+      color: gold;
+      opacity: 0;
+      animation: fadeIn 1.2s ease-out forwards;
+      animation-delay: 0.2s;
+    }
+    p {
+      margin-bottom: 0rem;
+      font-size: 1rem;
+      opacity: 0;
+      animation: fadeIn 1.2s ease-out forwards;
+    }
+    .about-container p:nth-of-type(1) { animation-delay: 0.4s; }
+    .about-container p:nth-of-type(2) { animation-delay: 0.6s; }
+
+    /* Right image */
+    .image-side {
+      flex: 1;
+      text-align: center;
+      opacity: 0;
+      animation: fadeIn 1.2s ease-out forwards;
+      animation-delay: 0.8s;
+    }
+    .image-side img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    /* Footer (fixed to match homepage) */
+    footer {
+   background: rgba(10,61,98,0.95);
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+}
+
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .content { flex-direction: column; }
+    }
+
+    /* Fade-only animation */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background slides -->
+  <div class="slide1"></div>
+  <div class="slide2"></div>
+  <div class="overlay"></div>
+
+  <!-- Header -->
+  <header>
+    <h1>EasyBus</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="reserve.html">Reserve Ticket</a></li>
+        <li><a href="buses.html">Bus Types</a></li>
+         <li><a href="fare.html">Fares</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Split Content -->
+  <div class="content">
+    <!-- Left About Text -->
+    <div class="about-container">
+      <h2>About Us</h2>
+      <p>EasyBus is dedicated to making bus travel simple, reliable, and enjoyable. We provide a modern reservation system that allows passengers to book tickets with ease and confidence.</p>
+      <p>Our mission is to connect communities by offering safe, affordable, and comfortable journeys across the country. With a focus on innovation and customer satisfaction, we continuously improve our services to meet your travel needs.</p>
+    </div>
+
+    <!-- Right Image -->
+    <div class="image-side">
+      <img src="8.jpg" alt="Bus365 promotional image">
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 EasyBus | All Rights Reserved</p>
+  </footer>
+</body>
+</html>

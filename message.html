@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmation | Bus365</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+  color: #fff;
+  line-height: 1.6;
+  min-height: 100vh;       /* full viewport height */
+  display: flex;
+  flex-direction: column;  /* stack header, content, footer */
+  position: relative;
+
+    }
+
+    /* Background slideshow */
+    body::before, body::after, .slide1, .slide2 {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-size: cover;
+      background-position: center;
+      animation: fade 16s infinite;
+      animation-fill-mode: both;
+      z-index: -2;
+    }
+    body::before { background-image: url('5.jpg'); animation-delay: 0s; }
+    body::after { background-image: url('6.jpg'); animation-delay: 4s; }
+    .slide1 { background-image: url('7.jpg'); animation-delay: 8s; }
+    .slide2 { background-image: url('4.jpg'); animation-delay: 12s; }
+
+    @keyframes fade {
+      0% {opacity:0;}
+      5% {opacity:1;}
+      25% {opacity:1;}
+      30% {opacity:0;}
+      100% {opacity:0;}
+    }
+
+    /* Overlay */
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    /* Navigation bar */
+    header {
+      background: rgba(10,61,98,0.9);
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; }
+    nav ul { list-style: none; display: flex; gap: 1rem; }
+    nav a { color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+ }
+    nav a:hover { background: #ffd700;       /* gold background on hover */
+  color: #0a3d62;            /* dark blue text */
+  box-shadow: 0 0 10px #ffd700;
+  transform: translateY(-2px);
+ }
+
+    /* Confirmation message */
+    .confirm-container {
+     flex: 1; /* allows footer to sit at bottom */
+  max-width: 600px;
+  margin: 5rem auto;
+  background: rgba(255,255,255,0.1);
+  padding: 2rem;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  text-align: center;
+  opacity: 0;
+  animation: fadeIn 1.2s ease-out forwards;
+
+    }
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #ffd700;
+      opacity: 0;
+      animation: fadeIn 1.2s ease-out forwards;
+      animation-delay: 0.2s;
+    }
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 0rem;
+      opacity: 0;
+      animation: fadeIn 1.2s ease-out forwards;
+    }
+    .confirm-container p:nth-of-type(1) { animation-delay: 0.4s; }
+    .confirm-container p:nth-of-type(2) { animation-delay: 0.6s; }
+    .confirm-container p:nth-of-type(3) { animation-delay: 0.8s; }
+
+    /* Button */
+    .btn {
+      background: linear-gradient(45deg, #ff6600, #ff3300);
+      color: #fff;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(255,102,0,0.7);
+      opacity: 0;
+      animation: fadeIn 1.2s ease-out forwards;
+      animation-delay: 1s;
+      margin-top: 2rem;
+    }
+    .btn:hover {
+      background: linear-gradient(45deg, #e65c00, #cc2900);
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px rgba(255,102,0,1);
+    }
+
+    /* Footer */
+    footer {
+  background: rgba(10,61,98,0.9); /* same dark blue as homepage */
+  color: #fff;
+  text-align: center;
+  padding: 1rem 2rem;
+  font-size: 0.9rem;
+  margin-top: auto; /* pushes footer to bottom naturally */
+}
+
+
+    /* Fade-only animation */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background slides -->
+  <div class="slide1"></div>
+  <div class="slide2"></div>
+  <div class="overlay"></div>
+
+  <!-- Header -->
+  <header>
+    <h1>EasyBus</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="reserve.html">Reserve Ticket</a></li>
+        <li><a href="buses.html">Bus Types</a></li>
+         <li><a href="fare.html">Fares</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Confirmation Message -->
+  <div class="confirm-container">
+    <h2>Message Sent!</h2>
+    <p>Thank you for reaching out to EasyBus. Your message has been successfully delivered to our support team.</p>
+    <p>We value your feedback and inquiries. Our team will carefully review your request and respond as soon as possible.</p>
+    <p>For urgent concerns, please contact our hotline or visit the nearest EasyBus terminal. We’re committed to making your travel experience safe, reliable, and enjoyable.</p>
+    <button class="btn" onclick="window.location.href='index.html'">Back to Home</button>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 EasyBus | All Rights Reserved</p>
+  </footer>
+</body>
+</html>

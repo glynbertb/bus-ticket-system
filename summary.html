@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservation Summary | Bus365</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+  color: #fff;
+  line-height: 1.6;
+  min-height: 100vh;       /* full viewport height */
+  display: flex;
+  flex-direction: column;  /* stack header, content, footer */
+  position: relative;
+
+    }
+
+    /* Background slideshow */
+    body::before, body::after, .slide1, .slide2 {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-size: cover;
+      background-position: center;
+      animation: fade 16s infinite;
+      animation-fill-mode: both;
+      z-index: -2;
+    }
+    body::before { background-image: url('5.jpg'); animation-delay: 0s; }
+    body::after { background-image: url('6.jpg'); animation-delay: 4s; }
+    .slide1 { background-image: url('7.jpg'); animation-delay: 8s; }
+    .slide2 { background-image: url('4.jpg'); animation-delay: 12s; }
+
+    @keyframes fade {
+      0% {opacity:0;}
+      5% {opacity:1;}
+      25% {opacity:1;}
+      30% {opacity:0;}
+      100% {opacity:0;}
+    }
+
+    /* Overlay */
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    /* Navigation bar */
+    header {
+      background: rgba(10,61,98,0.9);
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; }
+    nav ul { list-style: none; display: flex; gap: 1rem; }
+    nav a { color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+ }
+    nav a:hover { background: #ffd700;       /* gold background on hover */
+  color: #0a3d62;            /* dark blue text */
+  box-shadow: 0 0 10px #ffd700;
+  transform: translateY(-2px);
+ }
+
+    /* Split Content */
+    .content {
+  flex: 1; /* ensures content expands and footer stays at bottom */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+
+    /* Left summary card */
+    .summary-container {
+      flex: 1;
+      background: rgba(255,255,255,0.1);
+      padding: 2rem;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      animation: slideInLeft 1.2s ease-out forwards;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+    .summary-item {
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    .summary-item span {
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    /* Right image */
+    .image-side {
+      flex: 1;
+      text-align: center;
+      animation: slideInRight 1.2s ease-out forwards;
+      
+    }
+    .image-side img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    /* Button */
+    .btn {
+      display: block;
+      margin: 2rem auto 0;
+      background: linear-gradient(45deg, #ff6600, #ff3300);
+      color: #fff;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(255,102,0,0.7);
+      animation: fadeUp 1s ease-out forwards;
+      animation-delay: 0.6s;
+      opacity: 0;
+    }
+    .btn:hover {
+      background: linear-gradient(45deg, #e65c00, #cc2900);
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px rgba(255,102,0,1);
+    }
+
+    /* Footer */
+    footer {
+  background: rgba(10,61,98,0.9); /* same as homepage */
+  color: #fff;
+  text-align: center;
+  padding: 1rem 2rem;      /* same spacing as homepage */
+  font-size: 0.9rem;
+  margin-top: auto;        /* pushes footer to bottom */
+}
+
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .content { flex-direction: column; }
+    }
+
+    /* Animations */
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reservation-badge {
+  border: 3px solid #ffd700;   /* gold border */
+  border-radius: 50%;          /* circular shape */
+  width: 140px;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #fff;
+  background: rgba(255,255,255,0.1);
+  box-shadow: 0 0 15px rgba(255,215,0,0.7);
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+.reservation-badge span {
+  color: #ffd700; /* highlight date/time in gold */
+  font-size: 1rem;
+  margin: 0.2rem 0;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.fare-info {
+  margin-top: 1.5rem;
+  background: rgba(255,255,255,0.1);
+  padding: 1rem;
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+.fare-info h3 {
+  color: #ffd700;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+.fare-info span {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+
+  </style>
+</head>
+<body>
+  <!-- Background slides -->
+  <div class="slide1"></div>
+  <div class="slide2"></div>
+  <div class="overlay"></div>
+
+  <!-- Header -->
+  <header>
+    <h1>EasyBus</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="reserve.html">Reserve Ticket</a></li>
+        <li><a href="buses.html">Bus Types</a></li>
+         <li><a href="fare.html">Fares</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Split Content -->
+  <div class="content">
+    <!-- Left Summary -->
+    <div class="summary-container">
+      <div class="summary-row">
+      <h2>Reservation Summary</h2>
+      
+    <div class="reservation-badge">
+      <p>Date Reserved</p>
+      <span>March 15, 2026</span>
+      <p>Time Reserved</p>
+      <span>10:30 AM</span>
+    </div>
+  </div>
+      
+      <div class="summary-item"><span>Departure:</span> Cebu City</div>
+  <div class="summary-item"><span>Destination:</span> Manila</div>
+  <div class="summary-item"><span>Bus Type:</span> Luxury</div>
+  <div class="summary-item"><span>Seats:</span> 2</div>
+  <div class="summary-item"><span>Number of Passengers:</span> 4</div>
+  <div class="summary-item"><span>Passenger Name:</span> Juan Dela Cruz</div>
+  <div class="summary-item"><span>Email:</span> juan@example.com</div>
+  <div class="summary-item"><span>Phone:</span> +63 912 345 6789</div>
+  <div class="summary-item"><span>Payment Method:</span> Credit Card</div>
+  <div class="summary-item"><span>Discount Applied:</span> Student (20% Off)</div>
+
+  <!-- Fare Info Card -->
+  <div class="fare-info">
+    <h3>Fare Guide</h3>
+    <ul>
+      <li><span>Economy:</span> ₱700 (₱600 early, ₱800 last-minute)</li>
+      <li><span>Standard:</span> ₱1,000 (₱900 early, ₱1,200 last-minute)</li>
+      <li><span>Luxury:</span> ₱1,500 (₱1,200 early, ₱1,800 last-minute)</li>
+    </ul>
+    <p><em>Discounts: 20% off for Students & Seniors, Group Promo (Buy 3, Get 1 Free).</em></p>
+  </div>
+
+  <button class="btn" onclick="window.location.href='confirm.html'">Continue</button>
+</div>
+
+
+    <!-- Right Image -->
+    <div class="image-side">
+      <img src="2.jpg" alt="Bus promotional image">
+      <img src="1.jpg" alt="Additional promotional image" style="margin-top:1rem;">
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 bdtask | All Rights Reserved</p>
+  </footer>
+</body>
+</html>

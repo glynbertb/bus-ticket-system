@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy Tickets | Bus365</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #fff;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Background slideshow */
+    body::before, body::after, .slide1, .slide2 {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-size: cover;
+      background-position: center;
+      animation: fade 16s infinite;
+      animation-fill-mode: both;
+      z-index: -2;
+    }
+    body::before { background-image: url('2.jpg'); animation-delay: 0s; }
+    body::after { background-image: url('5.jpg'); animation-delay: 4s; }
+    .slide1 { background-image: url('7.jpg'); animation-delay: 8s; }
+    .slide2 { background-image: url('4.jpg'); animation-delay: 12s; }
+
+    @keyframes fade {
+      0% {opacity:0;}
+      5% {opacity:1;}
+      25% {opacity:1;}
+      30% {opacity:0;}
+      100% {opacity:0;}
+    }
+
+    /* Overlay */
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    /* Navigation bar */
+    header {
+      background: rgba(10,61,98,0.9);
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; }
+    nav ul { list-style: none; display: flex; gap: 1rem; }
+    nav a { color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+ }
+    nav a:hover { background: #ffd700;       /* gold background on hover */
+  color: #0a3d62;            /* dark blue text */
+  box-shadow: 0 0 10px #ffd700;
+  transform: translateY(-2px);
+ }
+
+    /* Content split */
+    .content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2rem;
+      gap: 2rem;
+    }
+
+    /* Left image */
+    .image-side {
+      flex: 1;
+      text-align: center;
+      animation: slideInLeft 1.2s ease-out forwards;
+    }
+    .image-side img {
+      max-width: 90%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  margin-top: 4rem;
+
+    }
+
+    /* Right form */
+    .form-container {
+      flex: 1;
+      background: rgba(255,255,255,0.1);
+      padding: 2rem;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      animation: slideInRight 1.2s ease-out forwards;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      color: gold;
+    }
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.7rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: rgba(255,255,255,0.9);
+      color: #333;
+      transition: box-shadow 0.3s ease;
+    }
+    input:focus, select:focus {
+      outline: none;
+      box-shadow: 0 0 8px #1e90ff;
+    }
+
+    /* Fare info card */
+    .fare-info {
+      grid-column: span 2;
+      margin-top: 1rem;
+      background: rgba(255,255,255,0.1);
+      padding: 1rem;
+      border-radius: 10px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .fare-info h3 {
+      color: #ffd700;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .fare-info span {
+      color: #ffd700;
+      font-weight: bold;
+    }
+
+    /* Button */
+    .btn {
+      grid-column: span 2;
+      background: linear-gradient(45deg, #ff6600, #ff3300);
+      color: #fff;
+      padding: 1rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(255,102,0,0.7);
+      animation: fadeUp 1s ease-out forwards;
+      animation-delay: 0.6s;
+      opacity: 0;
+    }
+    .btn:hover {
+      background: linear-gradient(45deg, #e65c00, #cc2900);
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px rgba(255,102,0,1);
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(10,61,98,0.9);
+      color: #fff;
+      text-align: center;
+      padding: 1rem 2rem;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .content { flex-direction: column; }
+      form { grid-template-columns: 1fr; }
+      .btn { grid-column: span 1; }
+    }
+
+    /* Animations */
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background slides -->
+  <div class="slide1"></div>
+  <div class="slide2"></div>
+  <div class="overlay"></div>
+
+  <!-- Header -->
+  <header>
+    <h1>EasyBus</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="reserve.html">Reserve Ticket</a></li>
+        <li><a href="buses.html">Bus Types</a></li>
+        <li><a href="fare.html">Fares</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Split Content -->
+  <div class="content">
+    <!-- Left Image -->
+    <div class="image-side">
+      <img src="2.jpg" alt="Bus promotional image">
+      <img src="12.jpg" alt="Additional promotional image" style="margin-top:1rem;">
+    </div>
+
+    <!-- Right Form -->
+    <div class="form-container">
+      <h2>Reserve Your Bus Ticket</h2>
+      <form action="summary.html" method="get">
+        <div>
+          <label for="departure">Departure</label>
+          <input type="text" id="departure" name="departure" placeholder="City">
+        </div>
+        <div>
+          <label for="destination">Destination</label>
+          <input type="text" id="destination" name="destination" placeholder="City">
+        </div>
+                <div>
+          <label for="bus-type">Bus Type</label>
+          <select id="bus-type" name="bus-type">
+            <option>Standard Bus</option>
+            <option>Luxury Bus</option>
+            <option>Sleeper Bus</option>
+            <option>Mini Bus</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="seats">Seats</label>
+          <input type="number" id="seats" name="seats" min="1" max="10">
+        </div>
+
+        <div>
+          <label for="passengers">Number of Passengers</label>
+          <input type="number" id="passengers" name="passengers" min="1" max="50">
+        </div>
+
+        <div>
+          <label for="date">Travel Date</label>
+          <input type="date" id="date" name="date">
+        </div>
+
+        <div>
+          <label for="time">Travel Time</label>
+          <input type="time" id="time" name="time">
+        </div>
+
+        <div>
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Passenger Name">
+        </div>
+
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Email">
+        </div>
+
+        <div>
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="Phone">
+        </div>
+
+        <div>
+          <label for="payment">Payment</label>
+          <select id="payment" name="payment">
+            <option>Credit Card</option>
+            <option>Debit Card</option>
+            <option>PayPal</option>
+            <option>Cash</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="discount">Discount</label>
+          <select id="discount" name="discount">
+            <option>None</option>
+            <option>Student (20% Off)</option>
+            <option>Senior Citizen (20% Off)</option>
+            <option>Group Promo (Buy 3, Get 1 Free)</option>
+          </select>
+        </div>
+
+        <!-- Fare Info Card -->
+        <div class="fare-info">
+          <h3>Fare Guide</h3>
+          <ul>
+            <li><span>Economy:</span> ₱700 (₱600 early, ₱800 last-minute)</li>
+            <li><span>Standard:</span> ₱1,000 (₱900 early, ₱1,200 last-minute)</li>
+            <li><span>Luxury:</span> ₱1,500 (₱1,200 early, ₱1,800 last-minute)</li>
+          </ul>
+          <p><em>Discounts: 20% off for Students & Seniors, Group Promo (Buy 3, Get 1 Free).</em></p>
+        </div>
+
+        <!-- Confirm -->
+        <button type="submit" class="btn">Confirm Reservation</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 EasyBus | All Rights Reserved</p>
+  </footer>
+</body>
+</html>
+

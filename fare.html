@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fare Options | Bus365</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #fff;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Background slideshow */
+    body::before, body::after, .slide1, .slide2 {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-size: cover;
+      background-position: center;
+      animation: fade 16s infinite;
+      animation-fill-mode: both;
+      z-index: -2;
+    }
+    body::before { background-image: url('5.jpg'); animation-delay: 0s; }
+    body::after { background-image: url('6.jpg'); animation-delay: 4s; }
+    .slide1 { background-image: url('7.jpg'); animation-delay: 8s; }
+    .slide2 { background-image: url('4.jpg'); animation-delay: 12s; }
+
+    @keyframes fade {
+      0% {opacity:0;}
+      5% {opacity:1;}
+      25% {opacity:1;}
+      30% {opacity:0;}
+      100% {opacity:0;}
+    }
+
+    /* Overlay */
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    /* Navigation bar */
+    header {
+      background: rgba(10,61,98,0.9);
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; }
+    nav ul { list-style: none; display: flex; gap: 1rem; }
+    nav a { color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+ }
+    nav a:hover { background: #ffd700;       /* gold background on hover */
+  color: #0a3d62;            /* dark blue text */
+  box-shadow: 0 0 10px #ffd700;
+  transform: translateY(-2px);
+ }
+
+    /* Fare Table */
+    .content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2rem;
+    }
+    .fare-container {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(255,255,255,0.1);
+      padding: 2rem;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      animation: fadeUp 1.2s ease-out forwards;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      color: #ffd700;
+      animation: slideInDown 1.2s ease-out forwards;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      animation: fadeUp 1.2s ease-out forwards;
+    }
+    th, td {
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+    }
+    th {
+      color: #ffd700;
+      font-size: 1.2rem;
+    }
+    td {
+      font-size: 1rem;
+    }
+    tr:hover {
+      background: rgba(255,255,255,0.2);
+      transition: 0.3s;
+    }
+
+    /* Discounts Section */
+    .discounts {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      animation: fadeUp 1.2s ease-out forwards;
+    }
+    .discounts h3 {
+      color: #ffd700;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .discounts ul {
+      list-style: none;
+      padding: 0;
+    }
+    .discounts li {
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+    }
+    .discounts li span {
+      color: #ffd700;
+      font-weight: bold;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(10,61,98,0.9);
+      color: #fff;
+      text-align: center;
+      padding: 1rem 2rem;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    /* Animations */
+    @keyframes slideInDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .btn {
+  display: block;
+  margin: 2rem auto 0;
+  background: linear-gradient(45deg, #ff6600, #ff3300);
+  color: #fff;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(255,102,0,0.7);
+  animation: fadeUp 1s ease-out forwards;
+}
+
+.btn:hover {
+  background: linear-gradient(45deg, #e65c00, #cc2900);
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(255,102,0,1);
+}
+
+  </style>
+</head>
+<body>
+  <!-- Background slides -->
+  <div class="slide1"></div>
+  <div class="slide2"></div>
+  <div class="overlay"></div>
+
+  <!-- Header -->
+  <header>
+    <h1>EasyBus</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="reserve.html">Reserve Ticket</a></li>
+        <li><a href="buses.html">Bus Types</a></li>
+        <li><a href="fare.html">Fares</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Fare Table -->
+  <div class="content">
+    <div class="fare-container">
+      <h2>Fare Options</h2>
+      <table>
+        <tr>
+          <th>Bus Type</th>
+          <th>Base Fare</th>
+          <th>Early Booking</th>
+          <th>Last-Minute</th>
+        </tr>
+        <tr>
+          <td>Standard Bus /km</td>
+          <td>₱15/km</td>
+          <td>₱15/km</td>
+          <td>₱17/km</td>
+        </tr>
+        <tr>
+          <td>Luxury Bus /km</td>
+          <td>₱25/km</td>
+          <td>₱23/km</td>
+          <td>₱27/km</td>
+        </tr>
+        <tr>
+          <td>Sleeper Bus /km</td>
+          <td>₱30/km</td>
+          <td>₱27/km</td>
+          <td>₱35/km</td>
+        </tr>
+        <tr>
+          <td>Mini-Bus /km</td>
+          <td>₱15/km</td>
+          <td>₱12/km</td>
+          <td>₱18/km</td>
+        </tr>
+      </table>
+
+      <!-- Discounts Section -->
+      <div class="discounts">
+        <h3>Discounts & Promotions</h3>
+        <ul>
+          <li><span>Student Discount:</span> 20% off with valid ID</li>
+          <li><span>Senior Citizen Discount:</span> 20% off (as mandated by law)</li>
+          <li><span>Group Promo:</span> Buy 3 tickets, get 1 free</li>
+          <li><span>Family Package:</span> Special rates for 4+ passengers</li>
+          <li><span>Off-Peak Discount:</span> 15% off for trips booked between 10AM–3PM</li>
+        </ul>
+      </div>
+      <button class="btn" onclick="window.location.href='reserve.html'">BOOK YOURS NOW</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 EasyBus | All Rights Reserved</p>
+  </footer>
+</body>
+</html>

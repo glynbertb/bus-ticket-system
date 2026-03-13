@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus365 | Bus Reservation System</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #fff;
+      line-height: 1.6;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Background slideshow */
+    body::before, body::after, .slide1, .slide2 {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-size: cover;
+      background-position: center;
+      animation: fade 16s infinite;
+      animation-fill-mode: both;
+      z-index: -1;
+    }
+    body::before {
+      background-image: url('1.jpg');
+      animation-delay: 0s;
+    }
+    body::after {
+      background-image: url('2.jpg');
+      animation-delay: 4s;
+    }
+    .slide1 {
+      background-image: url('3.jpeg');
+      animation-delay: 8s;
+    }
+    .slide2 {
+      background-image: url('4.jpeg');
+      animation-delay: 12s;
+    }
+
+    @keyframes fade {
+      0% {opacity:0;}
+      5% {opacity:1;}
+      25% {opacity:1;}
+      30% {opacity:0;}
+      100% {opacity:0;}
+    }
+
+    /* Overlay for readability */
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 0;
+    }
+
+    /* Header */
+    header {
+      background: rgba(10,61,98,0.9);
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    header h1 { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; }
+    nav ul { list-style: none; display: flex; gap: 1rem; }
+    nav a { color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+ }
+    nav a:hover { background: #ffd700;       /* gold background on hover */
+  color: #0a3d62;            /* dark blue text */
+  box-shadow: 0 0 10px #ffd700;
+  transform: translateY(-2px);
+ }
+
+    /* Hero Content */
+    .hero-content {
+      padding: 6rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-text { flex: 1 1 45%; padding: 1rem; animation: slideInLeft 1.2s ease-out forwards;
+ }
+    .hero-text h2 { font-size: 2.5rem; margin-bottom: 1rem; letter-spacing: 1px; }
+    .hero-text p { font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9; }
+    .cta {
+      display: inline-block;
+      background: #1e90ff;
+      color: #fff;
+      padding: 1rem 2.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 0 15px rgba(30,144,255,0.7);
+      transition: all 0.3s ease;
+      animation: fadeUp 1s ease-out forwards;
+      animation-delay: 0.6s;
+      opacity: 0; /* ensures fadeUp starts hidden */
+
+    }
+    .cta:hover {
+      background: #0a74da;
+      box-shadow: 0 0 25px rgba(30,144,255,1);
+      transform: translateY(-3px);
+    }
+
+    /* Image Section */
+    .hero-image { flex: 1 1 45%;
+       text-align: center; 
+       animation: slideInRight 1.2s ease-out forwards;
+     
+}
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(10,61,98,0.9);
+      color: #fff;
+      text-align: center;
+      padding: 1rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-content { flex-direction: column; }
+      .hero-text, .hero-image { flex: 1 1 100%; }
+    }
+     @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+   
+  </style>
+</head>
+<body>
+  <!-- Background slides -->
+  <div class="slide1"></div>
+  <div class="slide2"></div>
+  <div class="overlay"></div>
+
+  <!-- Header -->
+  <header>
+    <h1>EasyBus</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="reserve.html">Reserve Ticket</a></li>
+       <li><a href="buses.html">Bus Types</a></li>
+        <li><a href="fare.html">Fares</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-content">
+    <div class="hero-text">
+      <h2>EasyBus Ticket Reservation</h2>
+      <p>
+        EasyBus is an essential transport software for managing online bus ticket booking, fleet, and trip management. 
+        It helps clients and service providers connect seamlessly online.
+      </p>
+      <a href="reserve.html" class="cta">Purchase Now</a>
+    </div>
+    <div class="hero-image">
+      <img src="1.jpg" alt="EasyBus promotional image">
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 EasyBus | All Rights Reserved</p>
+  </footer>
+</body>
+</html>
